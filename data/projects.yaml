@@ -1,0 +1,78 @@
+- title: A student’s food environment
+  course: FSHN 428
+  date: Oct 9, 2026
+  format: Photovoice
+  cover: cafe.webp
+  alt: Wooden tables and a counter in a campus café
+  text: My classmates and I photographed the food choices around us. I compared what shapes those choices at home and on campus.
+  heading: What does a grocery trip cost?
+  paragraphs:
+    - Several of us identified transportation as a barrier. For students without a car, a trip to a supermarket can mean a long bus ride or the extra cost of a ride or delivery service.
+    - My reflection also looked at cooking habits. Students who helped prepare meals as children described more motivation to cook for themselves in college.
+  photos:
+    - file: shelf.webp
+      alt: Campus shop shelves stocked with drinks, noodles and snacks
+    - file: table.webp
+      alt: Restaurant dishes set out to share at a table
+    - file: bread.webp
+      alt: A basket of flatbreads with cheese and herbs
+- title: Folate and depression
+  course: FSHN 422
+  date: Dec 9, 2026
+  format: Mini review
+  cover: folate.svg
+  alt: ''
+  text: I reviewed whether a common variant of the MTHFR gene can predict how adults with major depression respond to folate supplementation.
+  heading: A blood marker is not a clinical outcome
+  paragraphs:
+    - The studies I reviewed linked the C677T variant to differences in homocysteine, particularly when folate levels were low. A change in a blood marker alone cannot tell us whether depressive symptoms will improve.
+    - Trials also differed in the form and dose of folate they used. I found insufficient evidence to predict a person’s response to supplementation from this genotype alone.
+    - I proposed a randomized study that measures baseline folate, standardizes the form and dose of the supplement, and tracks changes in symptoms by genotype.
+  quote: The current literature has yet to adequately assess MTHFR C677T-specific, contextually controlled clinical responses alongside biochemical outcomes.
+- title: Food access beyond the kitchen
+  course: FSHN 428
+  date: Sep 18, 2026
+  format: Community nutrition essay
+  cover: bread.webp
+  alt: Flatbreads on a brightly patterned tablecloth, from my Photovoice project
+  text: I applied the social ecological model to food insecurity, from household cooking routines to public funding for food assistance.
+  heading: Five places to intervene
+  quote: If you want to teach someone how to paint, give them colors first.
+  paragraphs:
+    - In Application 4, I paired nutrition education with ways to make food more accessible. My examples addressed five levels of the social ecological model.
+  points:
+    - 'Individual: Teach budgeting and food conservation skills.'
+    - 'Interpersonal: Invite family members to learn to cook together.'
+    - 'Organizational: Offer surplus food at reduced prices before closing.'
+    - 'Community: Plan a garden and nutrition workshops with local families.'
+    - 'Policy: Fund food assistance programs and food pantries.'
+- title: 'Minute with Moe: Step 3'
+  course: FSHN 399
+  date: Sep 16, 2025
+  cover: minute-with-moe.jpg
+  alt: Video title card with Moe presenting alongside illustrations of food and kitchen utensils
+  text: As an undergraduate mentor in FSHN 399, I created this short educational video for students taking nutrition courses.
+  video: https://youtu.be/x1JR3Z7jjQI
+- title: WIC and Feeding Our Kids
+  course: FSHN 320
+  date: '2026'
+  format: Service-learning practicum
+  cover: practicum.svg
+  alt: ''
+  text: I helped create nutrition education materials for WIC participants and packed food bags for schoolchildren with dietary restrictions in Champaign County.
+  heading: Nutrition education at CUPHD WIC
+  paragraphs:
+    - As part of my FSHN 320 practicum, I worked with the Champaign-Urbana Public Health District (CUPHD) to co-create educational materials for families in the Special Supplemental Nutrition Program for Women, Infants, and Children (WIC).
+  sections:
+    - heading: Packing food with Feeding Our Kids
+      paragraphs:
+        - Feeding Our Kids provides food to schoolchildren in Champaign County during the school year and over breaks. My classmates and I packed bags for children with dietary restrictions under the supervision of a registered dietitian nutritionist.
+        - When I asked how the team chose foods, the dietitian explained that a group of dietitians had reviewed product labels and sorted foods by common allergens. We used the labeled bins to select items for each bag.
+    - heading: Why the bags were black
+      paragraphs:
+        - The plain black bags stood out to me. A school social worker could leave one in a student’s locker without drawing attention to the fact that the student was receiving food assistance. That small design choice helped protect children’s privacy.
+        - I also saw two children volunteering with a parent and a community member dropping off a food donation. Families could take part on either side of the program, as volunteers or as recipients.
+    - heading: A question about inclusion
+      paragraphs:
+        - I asked whether the program also tailored bags for children with diabetes. At the time of our visit, staff told me it did not. The care the team took with allergens made me wonder how they could extend that approach to other medical needs.
+        - I would like to see programs work with families and dietitians to select foods that fit each child’s care plan. My experience showed me that what goes into the bag and how it reaches a child both matter.

@@ -1,0 +1,13 @@
+baseURL = './'
+relativeURLs = true
+locale = 'en-US'
+title = 'Moe AlSalman · Dietetics & Nutrition'
+disableKinds = ['taxonomy', 'term', 'section', 'RSS', 'sitemap', 'robotsTXT', '404']
+[params]
+  firstName = 'Moe'
+  lastName = 'AlSalman'
+  email = 'Main@AlSalman.Moe'
+  linkedin = 'https://www.linkedin.com/in/moealsalman/'
+  profileImage = 'images/avatar.jpg'
+  resumeFile = 'documents/Moe-AlSalman-Resume.pdf'
+  description = 'Moe AlSalman’s dietetics portfolio at the University of Illinois Urbana-Champaign. Selected work in nutrition, food access and mental health.'

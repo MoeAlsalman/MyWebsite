@@ -1,0 +1,24 @@
+{{ $p := hugo.Data.profile }}
+<article class="cv">
+  <div>
+    <h3>{{ site.Params.firstName }} {{ site.Params.lastName }}</h3>
+    <p>Urbana, IL · <a href="mailto:{{ site.Params.email }}">{{ site.Params.email }}</a> · <a href="{{ site.Params.linkedin }}">linkedin.com/in/moealsalman</a></p>
+    <h4>Education</h4>
+    <p><strong>{{ $p.school }}</strong> · {{ $p.expected }}<br>{{ $p.education }}</p>
+    <h4>Experience</h4>
+    {{ range first 6 hugo.Data.experience }}{{ template "position" . }}{{ end }}
+  </div>
+  <div>
+    <h4>Volunteer experience</h4>
+    {{ range after 6 hugo.Data.experience }}{{ template "position" . }}{{ end }}
+    <h4>Certifications</h4>
+    {{ range $p.certifications }}{{ template "credential" . }}{{ end }}
+    <h4>Honors and professional affiliations</h4>
+    {{ range $p.memberships }}{{ template "credential" . }}{{ end }}
+    {{ range $p.honors }}{{ template "credential" . }}{{ end }}
+    <h4>Skills and languages</h4>
+    {{ range $p.skills }}<p>{{ . }}</p>{{ end }}
+  </div>
+</article>
+{{ define "position" }}<p><strong>{{ .title }}</strong> · {{ .period }}<br><em>{{ .company }}</em><br>{{ .resume }}</p>{{ end }}
+{{ define "credential" }}<p><strong>{{ .title }}</strong> · {{ .period }}<br>{{ .issuer }}</p>{{ end }}

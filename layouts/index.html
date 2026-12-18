@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ site.Title }}</title>
+  <meta name="description" content="{{ site.Params.description }}">
+  <link rel="icon" href="images/mark.svg">
+  <link rel="stylesheet" href="{{ (resources.Get "main.css").RelPermalink }}">
+  <script defer src="{{ (resources.Get "nav.js").RelPermalink }}"></script>
+</head>
+<body>
+{{ $name := printf "%s %s" site.Params.firstName site.Params.lastName }}
+{{ $p := hugo.Data.profile }}
+<a class="skip" href="#about">Skip to content</a>
+<header class="mast">
+  <div class="wrap bar">
+    <a class="brand" href="#about"><img src="images/mark.svg" alt="" width="38" height="40">{{ $name }}</a>
+    <button type="button" id="menu" hidden aria-controls="nav" aria-expanded="false">Menu <span></span></button>
+    <nav id="nav" aria-label="Portfolio">
+      <a href="#about">About Me</a><a href="#projects">Class Projects</a><a href="#experiences">Experiences</a><a href="#goals">My Goals</a><a href="#credentials">Credentials</a><a href="#resume">Resume</a>
+      <a class="connect" href="{{ site.Params.linkedin }}">LinkedIn {{ partial "icon" "external" }}</a>
+    </nav>
+  </div>
+</header>
+<main>
+  <section class="wrap hero" id="about" aria-label="About Me" tabindex="-1">
+    <div class="intro">
+      <p class="kicker">Dietetics &amp; Nutrition</p>
+      <h1>{{ $name }}</h1>
+    </div>
+    <div class="portrait">
+      <img class="headshot" src="{{ site.Params.profileImage }}" width="400" height="400" alt="Moe AlSalman wearing glasses and a white sweater">
+      <svg class="glints" viewBox="0 0 72 80" aria-hidden="true"><path fill="#6c4add" d="M28 4Q30 32 55 35Q30 37 28 68Q25 37 1 35Q25 32 28 4"/><path fill="var(--jade)" d="M58 48Q59 62 71 63Q59 64 58 79Q56 64 45 63Q56 62 58 48"/></svg>
+    </div>
+    <div class="bio">
+      {{ .Content }}
+      <div class="actions">
+        <a class="btn" href="#projects">Explore my work {{ partial "icon" "down" }}</a>
+        <a class="btn ghost" href="mailto:{{ site.Params.email }}">{{ partial "icon" "mail" }} Email me</a>
+      </div>
+    </div>
+  </section>
+  <section id="projects" class="band" aria-labelledby="projects-title">
+    <div class="wrap pad">
+      <div class="row">
+        <h2 id="projects-title">Class Projects</h2>
+        <label id="filter" hidden>Course <select id="course"><option value="">All courses</option>{{ range sort (uniq (apply hugo.Data.projects "index" "." "course")) }}<option>{{ . }}</option>{{ end }}</select></label>
+      </div>
+      <span class="sr" id="count" role="status"></span>
+      <div class="projects">
+      {{ range hugo.Data.projects }}
+        <article class="project" data-course="{{ .course }}">
+          <img class="cover" loading="lazy" src="images/{{ .cover }}" alt="{{ .alt }}" width="560" height="320">
+          <div class="caption">
+            <p class="meta">{{ .course }} <span>·</span> {{ .date }}</p>
+            <h3>{{ .title }}</h3>
+            <p>{{ .text }}</p>
+            {{ if .video }}
+            <a class="watch" href="{{ .video }}" aria-label="Watch {{ .title }} on YouTube">Watch on YouTube {{ partial "icon" "external" }}</a>
+            {{ else }}
+            <details class="sample">
+              <summary>View project {{ partial "icon" "external" }}<span class="sr">: {{ .title }}</span></summary>
+              <div class="artifact">
+                <p class="kicker">{{ .format }}</p>
+                <h4>{{ .heading }}</h4>
+                {{ range .paragraphs }}<p>{{ . }}</p>{{ end }}
+                {{ with .points }}<ul>{{ range . }}<li>{{ . }}</li>{{ end }}</ul>{{ end }}
+                {{ with .quote }}<blockquote>“{{ . }}”</blockquote>{{ end }}
+                {{ range .sections }}<h4>{{ .heading }}</h4>{{ range .paragraphs }}<p>{{ . }}</p>{{ end }}{{ end }}
+                {{ with .photos }}<div class="photos">{{ range . }}<img src="images/{{ .file }}" alt="{{ .alt }}" loading="lazy">{{ end }}</div>{{ end }}
+              </div>
+            </details>
+            {{ end }}
+          </div>
+        </article>
+      {{ end }}
+      </div>
+    </div>
+  </section>
+  <section id="experiences" class="wrap pad split" aria-labelledby="work-title">
+    <div><h2 id="work-title">Experiences</h2></div>
+    <div class="timeline">
+      {{ range first 6 hugo.Data.experience }}
+        <article><p class="meta">{{ .period }} <span>·</span> {{ .field }}</p><h3>{{ .title }}</h3><p class="org">{{ .company }}</p><p>{{ .text }}</p></article>
+      {{ end }}
+    </div>
+  </section>
+  <section id="goals" class="forest" aria-labelledby="goals-title">
+    <div class="wrap pad">
+      <div class="row"><h2 id="goals-title">My Goals</h2><img src="images/mark.svg" alt="" width="64" height="64"></div>
+      <div class="goals">
+        {{ range $p.goals }}<div><h3>{{ .title }}</h3><p class="meta">{{ .period }}</p><ul>{{ range .points }}<li>{{ . }}</li>{{ end }}</ul></div>{{ end }}
+      </div>
+    </div>
+  </section>
+  <section id="credentials" class="wrap pad" aria-labelledby="credentials-title">
+    <h2 id="credentials-title">Credentials</h2>
+    <div class="credentials">
+      {{ range slice (dict "title" "Certifications/Licenses" "icon" "check" "list" $p.certifications) (dict "title" "Honors/Awards" "icon" "medal" "list" $p.honors) (dict "title" "Memberships" "icon" "members" "list" $p.memberships) }}
+        <div>{{ partial "icon" .icon }}<h3>{{ .title }}</h3>{{ range .list }}<p><strong>{{ .title }}</strong><br>{{ .issuer }}<br><small>{{ .period }}</small></p>{{ end }}</div>
+      {{ end }}
+    </div>
+    {{ with hugo.Data.meeting }}
+      <section id="participation" class="meeting" aria-labelledby="meeting-title">
+        <div>
+          <h3 id="meeting-title" class="kicker">Participation in a Nutrition and Dietetics Professional Organization</h3>
+          <h4>{{ .organization }}</h4>
+          <p>{{ .role }}</p><p>{{ .reflection }}</p>
+        </div>
+        <figure>
+          <img src="{{ .photo }}" alt="{{ .alt }}" width="384" height="289" loading="lazy">
+          <figcaption><strong>{{ .event }}</strong><br>{{ .location }}<br>{{ .date }} · {{ .time }}</figcaption>
+        </figure>
+      </section>
+    {{ end }}
+  </section>
+  <section id="resume" class="band" aria-labelledby="resume-title">
+    <div class="wrap pad">
+      <div class="row"><h2 id="resume-title">Resume</h2><a class="btn" download href="{{ site.Params.resumeFile }}">Download PDF {{ partial "icon" "download" }}</a></div>
+      <a class="open-pdf" href="{{ site.Params.resumeFile }}">Open the original PDF {{ partial "icon" "external" }}</a>
+      <details id="reader"><summary>Accessible text summary</summary>{{ partial "resume" . }}</details>
+      <object data="{{ site.Params.resumeFile }}#view=FitH" type="application/pdf" aria-label="Moe AlSalman’s original two-page resume"><p><a href="{{ site.Params.resumeFile }}">Open the PDF</a> or use the text summary above.</p></object>
+    </div>
+  </section>
+  <section id="linkedin" class="wrap pad row" aria-labelledby="linkedin-title">
+    <div><p class="kicker">{{ $name }}</p><h2 id="linkedin-title">LinkedIn Profile</h2></div>
+    <div class="actions"><a class="btn" href="{{ site.Params.linkedin }}">{{ partial "icon" "linkedin" }} Connect on LinkedIn {{ partial "icon" "external" }}</a><a class="btn ghost" href="mailto:{{ site.Params.email }}">{{ site.Params.email }}</a></div>
+  </section>
+</main>
+<footer><div class="wrap row"><span>© 2026 {{ $name }} · FSHN 450</span><a href="#about">Back to top ↑</a></div></footer>
+<dialog aria-labelledby="project-name"><form method="dialog"><button aria-label="Close project" autofocus>{{ partial "icon" "close" }}</button></form><div id="paper"></div></dialog>
+</body>
+</html>
